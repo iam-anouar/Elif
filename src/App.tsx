@@ -3,6 +3,7 @@ import Login from "./pages/Login";
 import Perfil from "./pages/Perfil";
 import Inicio from "./pages/Inicio";
 import Productos from "./pages/Productos";
+import ProductoEditar from "./pages/ProductoEditar";
 import Categorias from "./pages/Categorias";
 import CategoriaEditar from "./pages/CategoriaEditar";
 import NotFound from "./pages/NotFound";
@@ -19,6 +20,8 @@ function App() {
           <Route path="/" element={<Inicio />} />
           <Route path="/perfil" element={<Perfil />} />
           <Route path="/productos" element={<Productos />} />
+                    <Route path="/productos/nuevo" element={<ProductoEditar />} />
+          <Route path="/productos/:id/editar" element={<ProductoEditar />} />
           <Route path="/categorias" element={<Categorias />} />
                     <Route path="/categorias/nueva" element={<CategoriaEditar />} />
           <Route path="/categorias/:id/editar" element={<CategoriaEditar />} />
