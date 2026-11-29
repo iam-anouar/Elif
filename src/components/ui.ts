@@ -16,9 +16,10 @@ export const Boton = styled.button<{ variante?: "primario" | "peligro" | "secund
       : variante === "secundario"
         ? theme.colores.textoSuave
         : theme.colores.primario};
+  transition: opacity ${({ theme }) => theme.transicion};
 
   &:hover {
-    opacity: 0.9;
+    opacity: 0.85;
   }
 
   &:disabled {
@@ -32,6 +33,7 @@ export const Tarjeta = styled.div`
   border: 1px solid ${({ theme }) => theme.colores.borde};
   border-radius: ${({ theme }) => theme.radios.lg};
   padding: ${({ theme }) => theme.espacios.lg};
+  box-shadow: ${({ theme }) => theme.sombras.suave};
 `;
 
 export const Titulo = styled.h1`
@@ -81,9 +83,10 @@ export const EnlaceBoton = styled(Link)`
   background: ${({ theme }) => theme.colores.primario};
   color: ${({ theme }) => theme.colores.textoSobrePrimario};
   text-decoration: none;
+  transition: opacity ${({ theme }) => theme.transicion};
 
   &:hover {
-    opacity: 0.9;
+    opacity: 0.85;
   }
 `;
 
@@ -107,6 +110,7 @@ export const Tabla = styled.table`
   border: 1px solid ${({ theme }) => theme.colores.borde};
   border-radius: ${({ theme }) => theme.radios.lg};
   overflow: hidden;
+  box-shadow: ${({ theme }) => theme.sombras.suave};
 
   th,
   td {
@@ -119,6 +123,10 @@ export const Tabla = styled.table`
     background: ${({ theme }) => theme.colores.fondo};
     color: ${({ theme }) => theme.colores.textoSuave};
     font-weight: 600;
+  }
+
+  tbody tr:hover {
+    background: ${({ theme }) => theme.colores.fondo};
   }
 `;
 

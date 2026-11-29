@@ -15,7 +15,7 @@ function Navbar() {
 
   return (
     <Barra>
-      <Logo to="/">Mi Tienda</Logo>
+            <Logo to="/">Elif</Logo>
 
       <Derecha>
         {usuario && (

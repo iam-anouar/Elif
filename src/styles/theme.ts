@@ -28,6 +28,11 @@ export const theme = {
     lg: "12px",
     circulo: "50%",
   },
+  sombras: {
+    suave: "0 1px 3px rgba(0, 0, 0, 0.08)",
+    barra: "0 2px 6px rgba(0, 0, 0, 0.15)",
+  },
+  transicion: "0.2s ease",
   medidas: {
     alturaBarra: "60px",
     anchoMenu: "220px",

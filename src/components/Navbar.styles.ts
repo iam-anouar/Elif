@@ -13,6 +13,8 @@ export const Barra = styled.header`
   padding: 0 ${({ theme }) => theme.espacios.lg};
   background: ${({ theme }) => theme.colores.primario};
   color: ${({ theme }) => theme.colores.textoSobrePrimario};
+
+    box-shadow: ${({ theme }) => theme.sombras.barra};
   z-index: 10;
 `;
 

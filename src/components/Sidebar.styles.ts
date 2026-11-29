@@ -21,7 +21,8 @@ export const Enlace = styled(NavLink)`
   border-radius: ${({ theme }) => theme.radios.md};
   color: ${({ theme }) => theme.colores.texto};
   text-decoration: none;
-
+  transition: background ${({ theme }) => theme.transicion};
+  
   &:hover {
     background: ${({ theme }) => theme.colores.fondo};
   }
