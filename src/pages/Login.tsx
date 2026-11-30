@@ -41,7 +41,7 @@ function Login() {
   return (
     <Pantalla>
       <TarjetaLogin>
-        <Titulo>Mi Tienda</Titulo>
+                <Titulo>Elif</Titulo>
         <TextoSuave>Inicia sesión para gestionar la tienda</TextoSuave>
         <br />
 
