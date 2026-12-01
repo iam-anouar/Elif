@@ -2,22 +2,24 @@ import { useState } from "react";
 import type { FormEvent } from "react";
 import { useNavigate } from "react-router-dom";
 import { Acciones, Boton, Campo, Input, MensajeError, Tarjeta } from "./ui";
-import type { DatosUsuario } from "../types";
+import type { DatosUsuario, Rol } from "../types";
 
 interface UsuarioFormProps {
   esNuevo: boolean;
-  inicial: { nombre: string; email: string; activo: boolean };
+  esMiCuenta: boolean; // el admin no puede quitarse a sí mismo el rol
+  inicial: { nombre: string; email: string; activo: boolean; rol: Rol };
   enviando: boolean;
   errorServidor: string;
   onGuardar: (datos: DatosUsuario) => void;
 }
 
 // El MISMO formulario sirve para crear y para editar
-function UsuarioForm({ esNuevo, inicial, enviando, errorServidor, onGuardar }: UsuarioFormProps) {
+function UsuarioForm({ esNuevo, esMiCuenta, inicial, enviando, errorServidor, onGuardar }: UsuarioFormProps) {
   const navigate = useNavigate();
   const [nombre, setNombre] = useState(inicial.nombre);
   const [email, setEmail] = useState(inicial.email);
   const [password, setPassword] = useState("");
+  const [rol, setRol] = useState<Rol>(inicial.rol);
   const [activo, setActivo] = useState(inicial.activo);
   const [errorValidacion, setErrorValidacion] = useState("");
 
@@ -43,7 +45,8 @@ function UsuarioForm({ esNuevo, inicial, enviando, errorServidor, onGuardar }: U
 
     const datos: DatosUsuario = { nombre: nombre.trim(), email: email.trim() };
     if (password) datos.password = password;
-    if (!esNuevo) datos.activo = activo; // al crear, la API no acepta "activo"
+    if (!esNuevo) datos.activo = activo; // al crear, la API solo acepta nombre, email y contraseña
+    if (!esNuevo && !esMiCuenta) datos.rol = rol;
 
     onGuardar(datos);
   }
@@ -64,9 +67,19 @@ function UsuarioForm({ esNuevo, inicial, enviando, errorServidor, onGuardar }: U
         </Campo>
 
         <Campo>
-          {esNuevo ? "Contraseña" : "Nueva contraseña (déjala vacía para no cambiarla)"}
+          {esNuevo ? "Contraseña" : "Nueva contraseña (opcional)"}
           <Input type="password" value={password} onChange={(e) => setPassword(e.target.value)} />
         </Campo>
+
+        {!esNuevo && !esMiCuenta && (
+          <Campo>
+            Rol
+            <Input as="select" value={rol} onChange={(e) => setRol(e.target.value as Rol)}>
+              <option value="usuario">Usuario</option>
+              <option value="admin">Administrador</option>
+            </Input>
+          </Campo>
+        )}
 
         {!esNuevo && (
           <Campo as="div">

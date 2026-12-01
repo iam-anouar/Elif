@@ -20,10 +20,16 @@ function Usuarios() {
     : "/usuarios?limit=100";
 
   const { datos, cargando, error, recargar } = useGet<RespuestaUsuarios>(url);
+  // La API no devuelve el rol de cada usuario, pero sí la lista de administradores
+  const admins = useGet<RespuestaUsuarios>("/usuarios?rol=admin&limit=100");
   const { enviar, enviando, error: errorBorrar } = useMutation();
 
   const usuarios = datos?.data ?? [];
   const total = datos?.meta.total ?? 0;
+
+  function esAdministrador(usuario: UsuarioListado) {
+    return admins.datos?.data.some((admin) => admin._id === usuario._id) ?? false;
+  }
 
   async function borrar(usuario: UsuarioListado) {
     if (!window.confirm(`¿Seguro que quieres borrar a «${usuario.nombre}»?`)) return;
@@ -67,7 +73,9 @@ function Usuarios() {
             <tr>
               <th>Nombre</th>
               <th>Email</th>
+              <th>Rol</th>
               <th>Estado</th>
+              <th>Alta</th>
               <th>Acciones</th>
             </tr>
           </thead>
@@ -76,11 +84,13 @@ function Usuarios() {
               <tr key={usuario._id}>
                 <td>{usuario.nombre}</td>
                 <td>{usuario.email}</td>
+                <td>{esAdministrador(usuario) ? "Administrador" : "Usuario"}</td>
                 <td>
                   <Etiqueta activa={usuario.activo}>
                     {usuario.activo ? "Activo" : "Inactivo"}
                   </Etiqueta>
                 </td>
+                <td>{new Date(usuario.createdAt).toLocaleDateString("es-ES")}</td>
                 <td>
                   <Acciones>
                     <EnlaceBoton to={`/usuarios/${usuario._id}/editar`}>Editar</EnlaceBoton>
