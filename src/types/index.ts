@@ -5,6 +5,7 @@ export interface Usuario {
   nombre: string;
   email: string;
   createdAt?: string;
+    updatedAt?: string;
   rol?: Rol;
 }
 

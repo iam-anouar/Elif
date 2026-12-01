@@ -50,7 +50,13 @@ export function AuthProvider({ children }: { children: ReactNode }) {
       setUsuario(null);
     }
   }
-
+  // Vuelve a pedir los datos del usuario (por ejemplo, después de editar el perfil)
+  async function refrescarUsuario() {
+    const token = localStorage.getItem("token");
+    if (!token) return;
+    const datos = await apiFetch<{ usuario: Usuario }>("/auth/me");
+    setUsuario({ ...datos.usuario, rol: leerRol(token) });
+  }
   return (
     <AuthContext.Provider
       value={{
@@ -61,6 +67,7 @@ export function AuthProvider({ children }: { children: ReactNode }) {
         comprobando,
         login,
         logout,
+          refrescarUsuario,
       }}
     >
       {children}
