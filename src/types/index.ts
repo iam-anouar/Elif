@@ -47,11 +47,14 @@ export interface UsuarioListado {
 
 // Lo que se envía al crear o editar un usuario.
 // password y activo son opcionales: al editar, la contraseña solo se envía si se cambia.
+// Lo que se envía al crear o editar un usuario.
+// Al editar, la contraseña solo se envía si se cambia.
 export interface DatosUsuario {
   nombre: string;
   email: string;
   password?: string;
   activo?: boolean;
+  rol?: Rol;
 }
 
 export interface RespuestaUsuarios {
