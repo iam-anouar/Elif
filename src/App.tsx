@@ -1,6 +1,7 @@
 import { Routes, Route } from "react-router-dom";
 import Login from "./pages/Login";
 import Perfil from "./pages/Perfil";
+import PerfilEditar from "./pages/PerfilEditar";
 import Inicio from "./pages/Inicio";
 import Productos from "./pages/Productos";
 import ProductoEditar from "./pages/ProductoEditar";
@@ -21,6 +22,7 @@ function App() {
         <Route element={<Layout />}>
           <Route path="/" element={<Inicio />} />
              <Route path="/perfil" element={<Perfil />} />
+                       <Route path="/perfil/editar" element={<PerfilEditar />} />
           <Route path="/productos" element={<Productos />} />
           <Route path="/productos/nuevo" element={<ProductoEditar />} />
           <Route path="/productos/:id/editar" element={<ProductoEditar />} />

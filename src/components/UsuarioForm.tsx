@@ -6,7 +6,8 @@ import type { DatosUsuario, Rol } from "../types";
 
 interface UsuarioFormProps {
   esNuevo: boolean;
-  esMiCuenta: boolean; // el admin no puede quitarse a sí mismo el rol
+  esMiCuenta: boolean; // en tu propia cuenta no se cambian ni el rol ni el estado
+  volverA: string; // a dónde lleva el botón Cancelar
   inicial: { nombre: string; email: string; activo: boolean; rol: Rol };
   enviando: boolean;
   errorServidor: string;
@@ -14,7 +15,7 @@ interface UsuarioFormProps {
 }
 
 // El MISMO formulario sirve para crear y para editar
-function UsuarioForm({ esNuevo, esMiCuenta, inicial, enviando, errorServidor, onGuardar }: UsuarioFormProps) {
+function UsuarioForm({ esNuevo, esMiCuenta, volverA, inicial, enviando, errorServidor, onGuardar }: UsuarioFormProps) {
   const navigate = useNavigate();
   const [nombre, setNombre] = useState(inicial.nombre);
   const [email, setEmail] = useState(inicial.email);
@@ -45,8 +46,12 @@ function UsuarioForm({ esNuevo, esMiCuenta, inicial, enviando, errorServidor, on
 
     const datos: DatosUsuario = { nombre: nombre.trim(), email: email.trim() };
     if (password) datos.password = password;
-    if (!esNuevo) datos.activo = activo; // al crear, la API solo acepta nombre, email y contraseña
-    if (!esNuevo && !esMiCuenta) datos.rol = rol;
+    // Al crear, la API solo acepta nombre, email y contraseña.
+    // En tu propia cuenta tampoco se envían el rol ni el estado.
+    if (!esNuevo && !esMiCuenta) {
+      datos.activo = activo;
+      datos.rol = rol;
+    }
 
     onGuardar(datos);
   }
@@ -81,7 +86,7 @@ function UsuarioForm({ esNuevo, esMiCuenta, inicial, enviando, errorServidor, on
           </Campo>
         )}
 
-        {!esNuevo && (
+        {!esNuevo && !esMiCuenta && (
           <Campo as="div">
             <label>
               <input type="checkbox" checked={activo} onChange={(e) => setActivo(e.target.checked)} />{" "}
@@ -96,7 +101,7 @@ function UsuarioForm({ esNuevo, esMiCuenta, inicial, enviando, errorServidor, on
           <Boton type="submit" disabled={enviando}>
             {enviando ? "Guardando..." : esNuevo ? "Crear usuario" : "Guardar cambios"}
           </Boton>
-          <Boton type="button" variante="secundario" onClick={() => navigate("/usuarios")}>
+          <Boton type="button" variante="secundario" onClick={() => navigate(volverA)}>
             Cancelar
           </Boton>
         </Acciones>

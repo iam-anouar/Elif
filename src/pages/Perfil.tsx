@@ -2,11 +2,11 @@ import styled from "@emotion/styled";
 import { useAuth } from "../hooks/useAuth";
 import { useGet } from "../hooks/useGet";
 import Avatar from "../components/Avatar";
-import { MensajeError, Tarjeta, Titulo, TextoSuave } from "../components/ui";
+import { Cabecera, EnlaceBoton, MensajeError, Tarjeta, Titulo, TextoSuave } from "../components/ui";
 import type { Usuario } from "../types";
 
 // Estilos: pocos, así que van en el mismo archivo
-const Cabecera = styled.div`
+const DatosPrincipales = styled.div`
   display: flex;
   align-items: center;
   gap: ${({ theme }) => theme.espacios.lg};
@@ -26,30 +26,38 @@ function Perfil() {
   if (error) return <MensajeError>{error}</MensajeError>;
   if (!datos) return null;
 
-  const { nombre, email, createdAt } = datos.usuario;
-  const miembroDesde = createdAt
-    ? new Date(createdAt).toLocaleDateString("es-ES", { dateStyle: "long" })
-    : "—";
+  const { nombre, email, createdAt, updatedAt } = datos.usuario;
+
+  // Convierte una fecha de la API en texto: "26 de noviembre de 2026"
+  function formatearFecha(fecha?: string) {
+    return fecha ? new Date(fecha).toLocaleDateString("es-ES", { dateStyle: "long" }) : "—";
+  }
 
   return (
     <>
-      <Titulo>Mi perfil</Titulo>
+      <Cabecera>
+        <Titulo>Mi perfil</Titulo>
+        <EnlaceBoton to="/perfil/editar">Editar mis datos</EnlaceBoton>
+      </Cabecera>
 
       <Tarjeta>
-        <Cabecera>
+        <DatosPrincipales>
           <Avatar nombre={nombre} tamano={80} />
           <div>
             <h2>{nombre}</h2>
             <TextoSuave>{email}</TextoSuave>
           </div>
-        </Cabecera>
+        </DatosPrincipales>
 
         <Dato>
           <strong>Rol:</strong>{" "}
           {usuarioSesion?.rol === "admin" ? "Administrador" : "Usuario"}
         </Dato>
         <Dato>
-          <strong>Miembro desde:</strong> {miembroDesde}
+          <strong>Miembro desde:</strong> {formatearFecha(createdAt)}
+        </Dato>
+        <Dato>
+          <strong>Última modificación:</strong> {formatearFecha(updatedAt)}
         </Dato>
       </Tarjeta>
     </>

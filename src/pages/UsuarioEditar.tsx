@@ -49,6 +49,9 @@ function UsuarioEditar() {
         key={id ?? "nuevo"} // si cambia el id, el formulario empieza de nuevo
         esNuevo={esNuevo}
         esMiCuenta={id === yo?.id}
+
+
+        volverA="/usuarios"
         inicial={inicial}
         enviando={enviando}
         errorServidor={errorGuardar}
