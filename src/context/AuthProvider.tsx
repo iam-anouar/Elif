@@ -57,6 +57,11 @@ export function AuthProvider({ children }: { children: ReactNode }) {
     const datos = await apiFetch<{ usuario: Usuario }>("/auth/me");
     setUsuario({ ...datos.usuario, rol: leerRol(token) });
   }
+
+
+
+
+  
   return (
     <AuthContext.Provider
       value={{
