@@ -1,4 +1,6 @@
 import { useState } from "react";
+
+import styled from "@emotion/styled";
 import { useAuth } from "../hooks/useAuth";
 import { useGet } from "../hooks/useGet";
 import { useMutation } from "../hooks/useMutation";
@@ -7,6 +9,13 @@ import {
   Acciones, Boton, Cabecera, EnlaceBoton, Etiqueta, Input, MensajeError, Tabla, TextoSuave, Titulo,
 } from "../components/ui";
 import type { RespuestaUsuarios, UsuarioListado } from "../types";
+// Estilos: pocos, así que van en el mismo archivo
+const Filtros = styled.div`
+  display: flex;
+  gap: ${({ theme }) => theme.espacios.sm};
+  margin-bottom: ${({ theme }) => theme.espacios.lg};
+`;
+
 
 // Gestión de usuarios: solo para el administrador (la API responde 403 a los demás)
 function Usuarios() {
@@ -15,9 +24,19 @@ function Usuarios() {
   // Búsqueda en el servidor con debounce, igual que en productos
   const [texto, setTexto] = useState("");
   const termino = useDebounce(texto.trim(), 400);
-  const url = termino
-    ? `/usuarios?limit=100&q=${encodeURIComponent(termino)}`
-    : "/usuarios?limit=100";
+
+  // Filtros combinados: rol y estado ("" = todos)
+  const [rol, setRol] = useState("");
+  const [estado, setEstado] = useState("");
+
+  // Se construye la URL con los filtros que haya: /usuarios?limit=100&q=ana&rol=admin&activo=true
+  const parametros = new URLSearchParams({ limit: "100" });
+  if (termino) parametros.set("q", termino);
+  if (rol) parametros.set("rol", rol);
+  if (estado) parametros.set("activo", estado);
+  const url = `/usuarios?${parametros}`;
+  const hayFiltros = termino !== "" || rol !== "" || estado !== "";
+
 
   const { datos, cargando, error, recargar } = useGet<RespuestaUsuarios>(url);
   // La API no devuelve el rol de cada usuario, pero sí la lista de administradores
@@ -56,17 +75,30 @@ function Usuarios() {
         </TextoSuave>
       </Cabecera>
 
+
+      <Filtros>
+        <Input as="select" value={rol} onChange={(e) => setRol(e.target.value)}>
+          <option value="">Todos los roles</option>
+          <option value="admin">Administradores</option>
+          <option value="usuario">Usuarios</option>
+        </Input>
+        <Input as="select" value={estado} onChange={(e) => setEstado(e.target.value)}>
+          <option value="">Todos los estados</option>
+          <option value="true">Activos</option>
+          <option value="false">Inactivos</option>
+        </Input>
+      </Filtros>
+
       {errorBorrar && <MensajeError>{errorBorrar}</MensajeError>}
       {error && <MensajeError>{error}</MensajeError>}
 
-      {!cargando && !error && total === 0 && !termino && (
+        {!cargando && !error && total === 0 && !hayFiltros && (
         <TextoSuave>Todavía no hay usuarios.</TextoSuave>
       )}
 
-      {!cargando && !error && total === 0 && termino && (
-        <TextoSuave>Ningún usuario coincide con «{termino}».</TextoSuave>
+      {!cargando && !error && total === 0 && hayFiltros && (
+        <TextoSuave>Ningún usuario coincide con la búsqueda y los filtros.</TextoSuave>
       )}
-
       {usuarios.length > 0 && (
         <Tabla>
           <thead>
