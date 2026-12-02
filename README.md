@@ -90,3 +90,7 @@ src/
   styles/       los colores y estilos
   types/        los tipos de datos
 ```
+
+## Licencia
+
+Este proyecto tiene licencia MIT. Ver el archivo `LICENSE`.
